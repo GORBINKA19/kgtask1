@@ -11,8 +11,11 @@ final class Scene extends JPanel {
     private static final int HEIGHT = 720;
     private static final int SKY_HEIGHT = 330;
 
-    private final Fir fir = new Fir(500, 485);
+
     private final Ptica ptica = new Ptica(720, 140, 40);
+    private final Wall wall = new Wall(0, 330, 1000, 120);
+    private final Tower tower = new Tower(430, 145);
+    private final Fir fir = new Fir(500, 485);
 
     Scene() {
         setPreferredSize(new Dimension(WIDTH, HEIGHT));
@@ -32,6 +35,10 @@ final class Scene extends JPanel {
         g.fillRect(0, 419, WIDTH, 120);
 
         ptica.draw((Graphics2D) g);
+        tower.draw(g);
+        wall.draw(g);
+        g.setColor(new Color(0xD18B73));
+        g.fillRect(0, 326, 1000, 8);
         fir.draw(g);
     }
 }
