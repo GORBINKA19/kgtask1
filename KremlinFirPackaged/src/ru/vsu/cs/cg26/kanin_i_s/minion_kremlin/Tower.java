@@ -13,6 +13,7 @@ final class Tower {
     private final int y;
     private final Wall lower;
     private final Wall upper;
+    private final TiledRoof roof = new TiledRoof();
 
     Tower(int x, int y) {
         this.x = x;
@@ -27,6 +28,7 @@ final class Tower {
     void draw(Graphics g) {
         lower.draw(g);
         upper.draw(g);
+        roof.draw(g, x + LOWER_WIDTH / 2, y, UPPER_WIDTH + 12, 72);
 
 
         g.setColor(new Color(0xD18B73));

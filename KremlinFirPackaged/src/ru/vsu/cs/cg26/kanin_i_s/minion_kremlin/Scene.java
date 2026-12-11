@@ -14,8 +14,10 @@ final class Scene extends JPanel {
 
     private final Ptica ptica = new Ptica(720, 140, 40);
     private final Wall wall = new Wall(0, 330, 1000, 120);
+    private final Plaza plaza = new Plaza();
     private final Tower tower = new Tower(430, 145);
     private final Fir fir = new Fir(500, 485);
+
 
     Scene() {
         setPreferredSize(new Dimension(WIDTH, HEIGHT));
@@ -39,6 +41,8 @@ final class Scene extends JPanel {
         wall.draw(g);
         g.setColor(new Color(0xD18B73));
         g.fillRect(0, 326, 1000, 8);
+        plaza.draw(g, 0, 539, WIDTH, HEIGHT - 539);
         fir.draw(g);
+
     }
 }
