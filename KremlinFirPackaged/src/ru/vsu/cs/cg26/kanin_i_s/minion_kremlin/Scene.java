@@ -16,7 +16,8 @@ final class Scene extends JPanel {
     private final Wall wall = new Wall(0, 330, 1000, 120);
     private final Plaza plaza = new Plaza();
     private final Tower tower = new Tower(430, 145);
-    private final Fir fir = new Fir(500, 485);
+    private final Fir[] trees = Fir.randomForest();
+    private final Minion minion = new Minion(430, 447);
 
 
     Scene() {
@@ -42,7 +43,10 @@ final class Scene extends JPanel {
         g.setColor(new Color(0xD18B73));
         g.fillRect(0, 326, 1000, 8);
         plaza.draw(g, 0, 539, WIDTH, HEIGHT - 539);
-        fir.draw(g);
+        for (Fir tree : trees) {
+            tree.draw(g);
+        }
+        minion.draw(g);
 
     }
 }
